@@ -1,5 +1,5 @@
 <?php
-	function fxGuardarMatricula($msEstudiante, $msCarrera, $msPlanEstudio, $mdFecha, $mbPrimerIngreso, $mAnnoIngreso, $mnAnnoAcademico, $mnSemestreAcademico, $msRecibo, $mnBeca, $mbDiploma, $mbNotas, $mbCedula, $mbActaNacimiento, $mnEstado)
+	function fxGuardarMatricula($msEstudiante, $msCarrera, $msPlanEstudio, $mdFecha, $mbPrimerIngreso, $mAnnoIngreso, $mnAnnoAcademico, $mnAnnoLectivo, $mnSemestreAcademico, $msRecibo, $mnBeca, $mbDiploma, $mbNotas, $mbCedula, $mbActaNacimiento, $mnEstado)
 	{
 		$m_cnx_MySQL = fxAbrirConexion();
 		$msConsulta = "Select ifnull(mid(max(MATRICULA_REL), 3), 0) as Ultimo from UMO030A";
@@ -10,21 +10,21 @@
 		$mnNumero += 1;
 		$mnLongitud = strlen($mnNumero);
 		$msCodigo = "MT" . str_repeat("0", 8 - $mnLongitud) . trim($mnNumero);
-		$msConsulta = "insert into UMO030A (MATRICULA_REL, ESTUDIANTE_REL, CARRERA_REL, PLANESTUDIO_REL, FECHA_030, PRIMERINGRESO_030, ANNOINGRESO_030, ANNOACADEMICO_030, SEMESTREACADEMICO_030, RECIBO_030, BECA_030, DIPLOMA_030, NOTAS_030, CEDULA_030, ACTANACIMIENTO_030, ESTADO_030) ";
-		$msConsulta .= "values(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+		$msConsulta = "insert into UMO030A (MATRICULA_REL, ESTUDIANTE_REL, CARRERA_REL, PLANESTUDIO_REL, FECHA_030, PRIMERINGRESO_030, ANNOINGRESO_030, ANNOACADEMICO_030, ANNOLECTIVO_030, SEMESTREACADEMICO_030, RECIBO_030, BECA_030, DIPLOMA_030, NOTAS_030, CEDULA_030, ACTANACIMIENTO_030, ESTADO_030) ";
+		$msConsulta .= "values(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 		$mDatos = $m_cnx_MySQL->prepare($msConsulta);
-		$mDatos->execute([$msCodigo, $msEstudiante, $msCarrera, $msPlanEstudio, $mdFecha, $mbPrimerIngreso, $mAnnoIngreso, $mnAnnoAcademico, $mnSemestreAcedemico, $msRecibo, $mnBeca, $mbDiploma, $mbNotas, $mbCedula, $mbActaNacimiento, $mnEstado]);
+		$mDatos->execute([$msCodigo, $msEstudiante, $msCarrera, $msPlanEstudio, $mdFecha, $mbPrimerIngreso, $mAnnoIngreso, $mnAnnoAcademico, $mnAnnoLectivo, $mnSemestreAcademico, $msRecibo, $mnBeca, $mbDiploma, $mbNotas, $mbCedula, $mbActaNacimiento, $mnEstado]);
 		return ($msCodigo);
 	}
 	
-	function fxModificarMatricula($msCodigo, $msEstudiante, $msCarrera, $msPlanEstudio, $mdFecha, $mbPrimerIngreso, $mAnnoIngreso, $mnAnnoAcademico, $mnSemestreAcademico, $msRecibo, $mnBeca, $mbDiploma, $mbNotas, $mbCedula, $mbActaNacimiento, $mnEstado)
+	function fxModificarMatricula($msCodigo, $msEstudiante, $msCarrera, $msPlanEstudio, $mdFecha, $mbPrimerIngreso, $mAnnoIngreso, $mnAnnoAcademico, $mnAnnoLectivo, $mnSemestreAcademico, $msRecibo, $mnBeca, $mbDiploma, $mbNotas, $mbCedula, $mbActaNacimiento, $mnEstado)
 	{
 		$m_cnx_MySQL = fxAbrirConexion();
 
-		$msConsulta = "update UMO030A set ESTUDIANTE_REL = ?, CARRERA_REL = ?, PLANESTUDIO_REL = ?, FECHA_030 = ?, PRIMERINGRESO_030 = ?, ANNOINGRESO_030 = ?, ANNOACADEMICO_030 = ?, SEMESTREACADEMICO_030 = ?, ";
+		$msConsulta = "update UMO030A set ESTUDIANTE_REL = ?, CARRERA_REL = ?, PLANESTUDIO_REL = ?, FECHA_030 = ?, PRIMERINGRESO_030 = ?, ANNOINGRESO_030 = ?, ANNOACADEMICO_030 = ?, ANNOLECTIVO_030 = ?, SEMESTREACADEMICO_030 = ?, ";
 		$msConsulta .= "RECIBO_030 = ?, BECA_030 = ?, DIPLOMA_030 = ?, NOTAS_030 = ?, CEDULA_030 = ?, ACTANACIMIENTO_030 = ?, ESTADO_030 = ? where MATRICULA_REL = ?";
 		$mDatos = $m_cnx_MySQL->prepare($msConsulta);
-		$mDatos->execute([$msEstudiante, $msCarrera, $msPlanEstudio, $mdFecha, $mbPrimerIngreso, $mAnnoIngreso, $mnAnnoAcademico, $mnSemestreAcademico, $msRecibo, $mnBeca, $mbDiploma, $mbNotas, $mbCedula, $mbActaNacimiento, $mnEstado, $msCodigo]);
+		$mDatos->execute([$msEstudiante, $msCarrera, $msPlanEstudio, $mdFecha, $mbPrimerIngreso, $mAnnoIngreso, $mnAnnoAcademico, $mnAnnoLectivo, $mnSemestreAcademico, $msRecibo, $mnBeca, $mbDiploma, $mbNotas, $mbCedula, $mbActaNacimiento, $mnEstado, $msCodigo]);
 	}
 	
 	function fxDevuelveMatricula($mbLlenaGrid, $msCodigo = "")
@@ -39,7 +39,7 @@
 		}
 		else
 		{
-			$msConsulta = "select MATRICULA_REL, ESTUDIANTE_REL, CARRERA_REL, PLANESTUDIO_REL, FECHA_030, PRIMERINGRESO_030, ANNOINGRESO_030, ANNOACADEMICO_030, SEMESTREACADEMICO_030, RECIBO_030, BECA_030, DIPLOMA_030, NOTAS_030, CEDULA_030, ACTANACIMIENTO_030, ESTADO_030 from UMO030A where MATRICULA_REL = ?";
+			$msConsulta = "select MATRICULA_REL, ESTUDIANTE_REL, CARRERA_REL, PLANESTUDIO_REL, FECHA_030, PRIMERINGRESO_030, ANNOINGRESO_030, ANNOACADEMICO_030, ANNOLECTIVO_030, SEMESTREACADEMICO_030, RECIBO_030, BECA_030, DIPLOMA_030, NOTAS_030, CEDULA_030, ACTANACIMIENTO_030, ESTADO_030 from UMO030A where MATRICULA_REL = ?";
 			$mDatos = $m_cnx_MySQL->prepare($msConsulta);
 			$mDatos->execute([$msCodigo]);
 		}

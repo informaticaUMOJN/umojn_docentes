@@ -10,9 +10,20 @@ function fxGuardarCalificacion($msDocente, $msAsignatura, $msCarrera, $mdFecha, 
     $mnNumero += 1;
     $mnLongitud = strlen($mnNumero);
     $msCodigo = "CLF" . str_repeat("0", 7 - $mnLongitud) . trim($mnNumero);
-    $msConsulta = "insert into UMO160A (CALIFICACION_REL, DOCENTE_REL, ASIGNATURA_REL, CARRERA_REL, FECHA_160, ANNO_160, SEMESTRE_160, PARCIAL_160, TURNO_160) values(?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
+    //Verifica que el Parcial está o no cerrado
+    $msConsulta = "Select * from UMO162A where ANNO_162 = ? and SEMESTRE_162 = ? and PARCIAL_162 = ? and TURNO_162 = ?";
     $mDatos = $m_cnx_MySQL->prepare($msConsulta);
-    $mDatos->execute([$msCodigo, $msDocente, $msAsignatura, $msCarrera, $mdFecha, $mnAnno, $mnSemestre, $mnParcial, $mnTurno]);
+    $mDatos->execute([$mnAnno, $mnSemestre, $mnParcial, $mnTurno]);
+    $mnReg = $mDatos->rowCount();
+    if ($mnReg == 0)
+        $mnEstado = 0;
+    else
+        $mnEstado = 1;
+
+    $msConsulta = "insert into UMO160A (CALIFICACION_REL, DOCENTE_REL, ASIGNATURA_REL, CARRERA_REL, FECHA_160, ANNO_160, SEMESTRE_160, PARCIAL_160, TURNO_160, ESTADO_160) values(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    $mDatos = $m_cnx_MySQL->prepare($msConsulta);
+    $mDatos->execute([$msCodigo, $msDocente, $msAsignatura, $msCarrera, $mdFecha, $mnAnno, $mnSemestre, $mnParcial, $mnTurno, $mnEstado]);
     return $msCodigo;
 }
 

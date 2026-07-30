@@ -36,6 +36,18 @@
 		return $mnRegistros;
 	}
 	
+	function fxVerificaArchivos()
+	{
+		$m_cnx_MySQL = fxAbrirConexion();
+		$msUsuario = $_SESSION["gsUsuario"];
+		
+		$msConsulta = "Select * from UMO002A where USUARIO_REL =? and ARCHIVOS_002 = 1";
+		$mDatos = $m_cnx_MySQL->prepare($msConsulta);
+		$mDatos->execute([$msUsuario]);
+		$mnRegistros = $mDatos->rowCount();
+		return $mnRegistros;
+	}
+
 	function fxExisteUsuario($msCodigo)
 	{
 		$m_cnx_MySQL = fxAbrirConexion();
@@ -47,33 +59,32 @@
 		return $mnRegistros;
 	}
 	
-	function fxGuardarUsuario($msCodigo, $msNombre, $msCorreo, $msClave, $mbSupervisor, $mbAdministrador)
+	function fxGuardarUsuario($msCodigo, $msNombre, $msCorreo, $msClave, $mbSupervisor, $mbArchivos, $mbEstudiante, $mbAdministrador)
 	{
 		$m_cnx_MySQL = fxAbrirConexion();
 		$msEncriptado = crypt($msClave, '_appUMOJN');
-		$msConsulta = "insert into UMO002A (USUARIO_REL, NOMBRE_002, CORREO_002, CLAVE_002, SUPERVISOR_002, ADMINISTRADOR_002, ACTIVO_002) values(?, ?, ?, ?, ?, ?, 1)";
+		$msConsulta = "insert into UMO002A (USUARIO_REL, NOMBRE_002, CORREO_002, CLAVE_002, SUPERVISOR_002, ARCHIVOS_002, ESTUDIANTE_002, ADMINISTRADOR_002, ACTIVO_002) values (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 		$mResultado = $m_cnx_MySQL->prepare($msConsulta);
-		$mResultado->execute([$msCodigo, $msNombre, $msCorreo, $msEncriptado, $mbSupervisor, $mbAdministrador]);
+		$mResultado->execute([$msCodigo, $msNombre, $msCorreo, $msEncriptado, $mbSupervisor, $mbArchivos, $mbEstudiante, $mbAdministrador, 1]);
 	}
 	
-	function fxModificarUsuario($msCodigo, $msNombre, $msCorreo, $msClave, $mbSupervisor, $mbAdministrador, $mnActivo)
+	function fxModificarUsuario($msCodigo, $msNombre, $msCorreo, $mbSupervisor, $mbArchivos, $mbEstudiante, $mbAdministrador, $mnActivo)
+	{
+		$m_cnx_MySQL = fxAbrirConexion();
+		
+		$msConsulta = "update UMO002A set NOMBRE_002=?, CORREO_002=?, SUPERVISOR_002=?, ARCHIVOS_002=?, ESTUDIANTE_002=?, ADMINISTRADOR_002=?, ACTIVO_002=? where USUARIO_REL = ?";
+		$mResultado = $m_cnx_MySQL->prepare($msConsulta);
+		$mResultado->execute([$msNombre, $msCorreo, $mbSupervisor, $mbArchivos, $mbEstudiante, $mbAdministrador, $mnActivo, $msCodigo]);
+	}
+	
+	function fxClaveUsuario($msCodigo, $msClave)
 	{
 		$m_cnx_MySQL = fxAbrirConexion();
 		
 		$msEncriptado = crypt($msClave, '_appUMOJN');
-		$msConsulta = "update UMO002A set NOMBRE_002=?, CORREO_002=?, CLAVE_002=?, SUPERVISOR_002=?, ADMINISTRADOR_002=?, ACTIVO_002=? where USUARIO_REL = ?";
+		$msConsulta = "update UMO002A set CLAVE_002=? where USUARIO_REL = ?";
 		$mResultado = $m_cnx_MySQL->prepare($msConsulta);
-		$mResultado->execute([$msNombre, $msCorreo, $msEncriptado, $mbSupervisor, $mbAdministrador, $mnActivo, $msCodigo]);
-	}
-	
-	function fxClaveUsuario($msCodigo, $msNombre, $msClave)
-	{
-		$m_cnx_MySQL = fxAbrirConexion();
-		
-		$msEncriptado = crypt($msClave, '_appUMOJN');
-		$msConsulta = "update UMO002A set NOMBRE_002=?, CLAVE_002=?' where USUARIO_REL = ?";
-		$mResultado = $m_cnx_MySQL->prepare($msConsulta);
-		$mResultado->execute([$msNombre, $msEncriptado, $msCodigo]);
+		$mResultado->execute([$msEncriptado, $msCodigo]);
 	}
 	
 	function fxDesactivarUsuario($msCodigo)
@@ -91,13 +102,13 @@
 		
 		if ($mbLlenaGrid == 1)
 		{
-			$msConsulta = "select USUARIO_REL, NOMBRE_002, CORREO_002, SUPERVISOR_002, ADMINISTRADOR_002, ACTIVO_002 from UMO002A";
+			$msConsulta = "select USUARIO_REL, NOMBRE_002, CORREO_002, SUPERVISOR_002, ARCHIVOS_002, ESTUDIANTE_002, ADMINISTRADOR_002, ACTIVO_002 from UMO002A order by USUARIO_REL";
 			$mDatos = $m_cnx_MySQL->prepare($msConsulta);
 			$mDatos->execute();
 		}
 		else
 		{
-			$msConsulta = "select USUARIO_REL, NOMBRE_002, CORREO_002, CLAVE_002, SUPERVISOR_002, ADMINISTRADOR_002, ACTIVO_002 from UMO002A where USUARIO_REL = ?";
+			$msConsulta = "select USUARIO_REL, NOMBRE_002, CORREO_002, CLAVE_002, SUPERVISOR_002, ARCHIVOS_002, ADMINISTRADOR_002, ESTUDIANTE_002, ACTIVO_002 from UMO002A where USUARIO_REL = ?";
 			$mDatos = $m_cnx_MySQL->prepare($msConsulta);
 			$mDatos->execute([$msCodigo]);
 		}

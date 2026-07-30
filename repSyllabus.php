@@ -344,18 +344,20 @@ else
 	$pdf->Cell(20,0,$msArea);
 	
 	/***OBJETIVOS GENERALES***/
+	$mnLinea += 10;
+	$pdf->SetXY(15, $mnLinea);
+	$pdf->SetFont('helvetica','B',10);
+	$pdf->Cell(50,0,"OBJETIVOS GENERALES");
+	
 	$msConsulta = "select TEXTO_071 from UMO071A where SYLLABUS_REL = ?";
 	$mObjGral = $m_cnx_MySQL->prepare($msConsulta);
 	$mObjGral->execute([$mSyllabus]);
 	$mnRegistros = $mObjGral->rowCount();
 	
-	$mnLinea += 10;
+	$mnLinea += 5;
 	$pdf->SetXY(15, $mnLinea);
 	$pdf->SetFont('helvetica','',10);
-	$msHTML = "<table cellpadding=\"1px\">";
-	$msHTML .= "<tr>";
-	$msHTML .= "<td colspan=\"2\"><b>OBJETIVOS GENERALES</b></td>";
-	$msHTML .= "</tr>";
+	$msHTML = "<table>";
 	$mnRow = 1;
 	while ($mFilaObj = $mObjGral->fetch())
 	{
@@ -369,19 +371,22 @@ else
 		$mnRow++;
 	}
 	$msHTML .= "</table>";
-	$msHTML .= "<br><br>";
+	$pdf->writeHTML($msHTML);
+
+	$mnLinea += 11 * $mnRegistros;
+	$pdf->SetXY(15, $mnLinea);
+	$pdf->SetFont('helvetica','B',10);
+	$pdf->Cell(50,0,"PROPOSITOS POR UNIDAD");
 
 	$msConsulta = "select UNIDAD_072, TEXTO_072 from UMO072A where SYLLABUS_REL = ?";
 	$mObjGral = $m_cnx_MySQL->prepare($msConsulta);
 	$mObjGral->execute([$mSyllabus]);
 	$mnRegistros = $mObjGral->rowCount();
 
+	$mnLinea += 5;
+	$pdf->SetXY(15, $mnLinea);
 	$pdf->SetFont('helvetica','',10);
-	$msHTML .= "<table cellpadding=\"1px\">";
-	$msHTML .= "<tr>";
-	$msHTML .= "<td colspan=\"2\"><b>PROPOSITOS POR UNIDAD</b></td>";
-	$msHTML .= "</tr>";
-
+	$msHTML = "<table>";
 	$mnRow = 1;
 	while ($mFilaObj = $mObjGral->fetch())
 	{
@@ -400,36 +405,38 @@ else
 		$mnRow++;
 	}
 	$msHTML .= "</table>";
-	$msHTML .= "<br><br>";
+	$pdf->writeHTML($msHTML);
 
-	$msHTML .= "<table cellpadding=\"1px\">";
-	$msHTML .= "<tr>";
-	$msHTML .= "<td><b>EJES TRANSVERSALES Y VALORES</b></td>";
-	$msHTML .= "</tr>";
-	$msHTML .= "<tr>";
-	$msHTML .= '<td style="text-align: justify;">' . $msEjesValores . '</td>';
-	$msHTML .= "</tr>";
-	$msHTML .= "</table>";
-	$msHTML .= "<br><br>";
+	$mnLinea += 11 * $mnRegistros;
+	$pdf->SetXY(15, $mnLinea);
+	$pdf->SetFont('helvetica','B',10);
+	$pdf->Cell(50,0,"EJES TRANSVERSALES Y VALORES");
 
-	$msHTML .= "<table cellpadding=\"1px\">";
-	$msHTML .= "<tr>";
-	$msHTML .= "<td><b>MEDIACION PEDAGOGICA</b></td>";
-	$msHTML .= "</tr>";
-	$msHTML .= "<tr>";
-	$msHTML .= '<td style="text-align: justify;">' . $msMediacion . '</td>';
-	$msHTML .= "</tr>";
-	$msHTML .= "</table>";
-	$msHTML .= "<br><br>";
+	$mnLinea += 5;
+	$pdf->SetXY(15, $mnLinea);
+	$pdf->SetFont('helvetica','',10);
+	$pdf->Cell(200,0,$msEjesValores);
 
-	/***ESCRIBE EL DETALLE DEL SYLLABUS***/
+	$mnLinea += 10;
+	$pdf->SetXY(15, $mnLinea);
+	$pdf->SetFont('helvetica','B',10);
+	$pdf->Cell(50,0,"MEDIACION PEDAGOGICA");
+
+	$mnLinea += 5;
+	$pdf->SetXY(15, $mnLinea);
+	$pdf->SetFont('helvetica','',10);
+	$pdf->Cell(200,0,$msMediacion);
+
+	/***SEGUNDA PAGINA***/
+	$pdf->AddPage();
 	$msConsulta = "select * from UMO073A where SYLLABUS_REL = ?";
 	$mDatos = $m_cnx_MySQL->prepare($msConsulta);
 	$mDatos->execute([$mSyllabus]);
 
 	$mbColorea = 0;
+	$pdf->SetXY(15,30);
 
-	$msHTML .= '<table cellpadding="5px">';
+	$msHTML = '<table cellpadding="5px">';
 	$msHTML .= '<thead>';
 	$msHTML .= '<tr style="color:rgb(255,255,255); background-color:rgb(0,0,230); text-align: justify;">';
 	$msHTML .= '<th width="8%">Semana</th>';

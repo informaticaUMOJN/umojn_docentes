@@ -32,9 +32,9 @@
 	{
         $mbAdministrador = fxVerificaAdministrador();
         $mbSupervisor = fxVerificaSupervisor();
-		$PermisoUsuario = fxPermisoUsuario("procAsistencia");
+		$mbPermisoUsuario = fxPermisoUsuario("procAsistencia");
 		
-		if ($mbAdministrador == 0 and $PermisoUsuario == 0 and $mbSupervisor == 0)
+		if ($mbAdministrador == 0 and $mbPermisoUsuario == 0 and $mbSupervisor == 0)
 		{?>
 <div class="container text-center">
     <div id="DivContenido">

@@ -1,6 +1,6 @@
 <?php
 	//*****CARRERAS************************************************************//
-	function fxGuardarCarrera($msNombre, $msSiglas)
+	function fxGuardarCarrera($msNombre, $msSiglas, $mbPosgrado)
 	{
 		$m_cnx_MySQL = fxAbrirConexion();
 		$msConsulta = "Select ifnull(mid(max(CARRERA_REL), 4), 0) as Ultimo from UMO040A";
@@ -11,18 +11,18 @@
 		$mnNumero += 1;
 		$mnLongitud = strlen($mnNumero);
 		$msCodigo = "CRR" . str_repeat("0", 4 - $mnLongitud) . trim($mnNumero);
-		$msConsulta = "insert into UMO040A (CARRERA_REL, NOMBRE_040, SIGLAS_040) values(?, ?, ?)";
+		$msConsulta = "insert into UMO040A (CARRERA_REL, NOMBRE_040, SIGLAS_040, POSGRADO_040) values(?, ?, ?, ?)";
 		$mDatos = $m_cnx_MySQL->prepare($msConsulta);
-		$mDatos->execute([$msCodigo, $msNombre, $msSiglas]);
+		$mDatos->execute([$msCodigo, $msNombre, $msSiglas, $mbPosgrado]);
 		return $msCodigo;
 	}
 	
-	function fxModificarCarrera($msCodigo, $msNombre, $msSiglas)
+	function fxModificarCarrera($msCodigo, $msNombre, $msSiglas, $mbPosgrado)
 	{
 		$m_cnx_MySQL = fxAbrirConexion();
-		$msConsulta = "update UMO040A set NOMBRE_040 = ?, SIGLAS_040 = ? where CARRERA_REL = ?";
+		$msConsulta = "update UMO040A set NOMBRE_040 = ?, SIGLAS_040 = ?, POSGRADO_040 = ? where CARRERA_REL = ?";
 		$mDatos = $m_cnx_MySQL->prepare($msConsulta);
-		$mDatos->execute([$msNombre, $msSiglas, $msCodigo]);
+		$mDatos->execute([$msNombre, $msSiglas, $mbPosgrado, $msCodigo]);
 	}
 	
 	function fxBorrarCarrera($msCodigo)

@@ -11,7 +11,7 @@ function fxGuardarSyllabus($msPlanEstudio, $msDocente, $msAsignatura, $mdFecha, 
     $mnLongitud = strlen($mnNumero);
     $msCodigo = "SY" . str_repeat("0", 8 - $mnLongitud) . trim($mnNumero);
     //La variable $msMediacion se relaciona con el campo RECOMENDACIONES_070 con el fin de no modificar la tabla
-    $msConsulta = "insert into UMO070A (SYLLABUS_REL, PLANESTUDIO_REL, DOCENTE_REL, ASIGNATURA_REL, FECHA_070, ANNO_070, SEMESTRE_070, ";
+    $msConsulta = "insert into UMO070A (SYLLABUS_REL, PLANESTUDIO_REL, DOCENTE_REL, ASIGNATURA_REL, FECHA_070, ANNO_070, SEMESTRE_170, ";
     $msConsulta .= "TURNO_070, GRUPO_070, RECOMENDACIONES_070, EJESVALORES_070, APROBADO_070, ACTIVO_070) ";
     $msConsulta .= "values(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
     $mDatos = $m_cnx_MySQL->prepare($msConsulta);
@@ -23,7 +23,7 @@ function fxModificarSyllabus($msCodigo, $msPlanEstudio, $msDocente, $msAsignatur
 {
     $m_cnx_MySQL = fxAbrirConexion();
 
-    $msConsulta = "update UMO070A set PLANESTUDIO_REL = ?, DOCENTE_REL = ?, ASIGNATURA_REL = ?, FECHA_070 = ?, ANNO_070 = ?, SEMESTRE_070 = ?, TURNO_070 = ?, GRUPO_070 = ?, RECOMENDACIONES_070 = ?, ";
+    $msConsulta = "update UMO070A set PLANESTUDIO_REL = ?, DOCENTE_REL = ?, ASIGNATURA_REL = ?, FECHA_070 = ?, ANNO_070 = ?, SEMESTRE_170 = ?, TURNO_070 = ?, GRUPO_070 = ?, RECOMENDACIONES_070 = ?, ";
     $msConsulta .= "EJESVALORES_070 = ? where SYLLABUS_REL = ?";
     $mDatos = $m_cnx_MySQL->prepare($msConsulta);
     $mDatos->execute([$msPlanEstudio, $msDocente, $msAsignatura, $mdFecha, $mnAnno, $mnSemestre, $mnTurno, $msGrupo, $msMediacion, $msEjesValores, $msCodigo]);

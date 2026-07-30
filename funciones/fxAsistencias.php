@@ -27,6 +27,9 @@
 	function fxBorrarAsistencia($msCodigo)
 	{
 		$m_cnx_MySQL = fxAbrirConexion();
+		$msConsulta = "delete from UMO151A where ASISTENCIA_REL = ?";
+		$mDatos = $m_cnx_MySQL->prepare($msConsulta);
+		$mDatos->execute([$msCodigo]);
 		$msConsulta = "delete from UMO150A where ASISTENCIA_REL = ?";
 		$mDatos = $m_cnx_MySQL->prepare($msConsulta);
 		$mDatos->execute([$msCodigo]);

@@ -96,7 +96,7 @@ header('Pragma: no-cache');
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">Videotutoriales</a>
                                 <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="https://youtu.be/A1IBB4CVZRA" target="_blank">Syllabus</a></li>
+                                    <li><a class="dropdown-item" href="https://youtu.be/WBtKq6ok6dA" target="_blank">Syllabus</a></li>
                                 </ul>
                             </li>
                             <li class="nav-item">
