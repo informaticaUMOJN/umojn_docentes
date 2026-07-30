@@ -73,7 +73,7 @@ if (isset($_POST["carreraAsg"]) and isset($_POST["docenteAsg"]) and isset($_POST
 	$mnAnno = $_POST["annoAsg"];
     $mnSemestre = $_POST["semestreAsg"];
     $mnTurno = $_POST["turnoAsg"];
-    $msConsulta = "select UMO060A.ASIGNATURA_REL, NOMBRE_060 from UMO060A, UMO070A ";
+    $msConsulta = "select distinct UMO060A.ASIGNATURA_REL, NOMBRE_060 from UMO060A, UMO070A ";
     $msConsulta .= "where UMO060A.ASIGNATURA_REL = UMO070A.ASIGNATURA_REL and CARRERA_REL = ? and DOCENTE_REL = ? ";
     $msConsulta .= "and ANNO_070 = ? and SEMESTRE_070 = ? and TURNO_070 = ? order by NOMBRE_060";
 	$mDatos = $m_cnx_MySQL->prepare($msConsulta);
